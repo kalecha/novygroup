@@ -7,6 +7,11 @@ import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { WhatWeDo } from '../../blocks/WhatWeDo/config'
+import { ClientWork } from '../../blocks/ClientWork/config'
+import { WeAreNovyside } from '../../blocks/WeAreNovyside/config'
+import { FAQ } from '../../blocks/FAQ/config'
+import { HomeCTA } from '../../blocks/HomeCTA/config'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
@@ -72,7 +77,18 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [
+                CallToAction,
+                Content,
+                MediaBlock,
+                Archive,
+                FormBlock,
+                WhatWeDo,
+                ClientWork,
+                WeAreNovyside,
+                FAQ,
+                HomeCTA,
+              ],
               required: true,
               admin: {
                 initCollapsed: true,

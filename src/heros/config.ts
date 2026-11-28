@@ -67,6 +67,7 @@ export const hero: Field = {
       relationTo: 'media',
       required: true,
     },
+
   ],
   label: false,
 }

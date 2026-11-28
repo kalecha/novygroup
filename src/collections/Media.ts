@@ -44,37 +44,51 @@ export const Media: CollectionConfig = {
     staticDir: path.resolve(dirname, '../../public/media'),
     adminThumbnail: 'thumbnail',
     focalPoint: true,
+    // Safety net: never create an image taller than WebP's hard limit (16,383px)
+    resizeOptions: {
+      width: 2560,
+      height: 16000,
+      fit: 'inside',
+      withoutEnlargement: true,
+    },
     imageSizes: [
       {
         name: 'thumbnail',
         width: 300,
+        withoutEnlargement: true,
       },
       {
         name: 'square',
         width: 500,
         height: 500,
+        withoutEnlargement: true,
       },
       {
         name: 'small',
         width: 600,
+        withoutEnlargement: true,
       },
       {
         name: 'medium',
         width: 900,
+        withoutEnlargement: true,
       },
       {
         name: 'large',
         width: 1400,
+        withoutEnlargement: true,
       },
       {
         name: 'xlarge',
         width: 1920,
+        withoutEnlargement: true,
       },
       {
         name: 'og',
         width: 1200,
         height: 630,
         crop: 'center',
+        withoutEnlargement: true,
       },
     ],
   },

@@ -4,10 +4,12 @@ import { RowLabelProps, useRowLabel } from '@payloadcms/ui'
 
 export const RowLabel: React.FC<RowLabelProps> = () => {
   const data = useRowLabel<NonNullable<Header['navItems']>[number]>()
+  const item = data?.data
+  const n = data.rowNumber !== undefined ? data.rowNumber + 1 : ''
 
-  const label = data?.data?.link?.label
-    ? `Nav item ${data.rowNumber !== undefined ? data.rowNumber + 1 : ''}: ${data?.data?.link?.label}`
-    : 'Row'
+  if (item?.type === 'megaMenu') {
+    return <div>{`Nav item ${n}: ${item.label ?? 'Mega Menu'}`}</div>
+  }
 
-  return <div>{label}</div>
+  return <div>{item?.link?.label ? `Nav item ${n}: ${item.link.label}` : 'Row'}</div>
 }

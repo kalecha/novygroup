@@ -7,6 +7,11 @@ import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { WhatWeDoBlock } from '@/blocks/WhatWeDo/Component'
+import { ClientWorkBlock } from '@/blocks/ClientWork/Component'
+import { WeAreNovysideBlock } from '@/blocks/WeAreNovyside/Component'
+import { FAQBlock } from '@/blocks/FAQ/Component'
+import { HomeCTABlock } from '@/blocks/HomeCTA/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -14,6 +19,11 @@ const blockComponents = {
   cta: CallToActionBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
+  whatWeDo: WhatWeDoBlock,
+  clientWork: ClientWorkBlock,
+  weAreNovyside: WeAreNovysideBlock,
+  faq: FAQBlock,
+  homeCTA: HomeCTABlock,
 }
 
 export const RenderBlocks: React.FC<{
@@ -33,10 +43,10 @@ export const RenderBlocks: React.FC<{
             const Block = blockComponents[blockType]
 
             if (Block) {
+              const ComponentToRender = Block as React.ComponentType<any>
               return (
-                <div className="my-16" key={index}>
-                  {/* @ts-expect-error there may be some mismatch between the expected types here */}
-                  <Block {...block} disableInnerContainer />
+                <div key={index}>
+                  <ComponentToRender {...block} disableInnerContainer />
                 </div>
               )
             }

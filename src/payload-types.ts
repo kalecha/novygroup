@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
+    'audit-leads': AuditLead;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -94,6 +95,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'audit-leads': AuditLeadsSelect<false> | AuditLeadsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -201,7 +203,18 @@ export interface Page {
       | null;
     media?: (number | null) | Media;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout: (
+    | CallToActionBlock
+    | ContentBlock
+    | MediaBlock
+    | ArchiveBlock
+    | FormBlock
+    | WhatWeDoBlock
+    | ClientWorkBlock
+    | WeAreNovysideBlock
+    | FAQBlock
+    | HomeCTABlock
+  )[];
   meta?: {
     title?: string | null;
     /**
@@ -776,6 +789,310 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhatWeDoBlock".
+ */
+export interface WhatWeDoBlock {
+  backgroundColor?: ('black' | 'charcoal' | 'cream' | 'white' | 'orange') | null;
+  eyebrow?: string | null;
+  headline?: string | null;
+  subhead?: string | null;
+  pillars?:
+    | {
+        /**
+         * Optional. Shown large and faded behind the pillar title. Leave empty to use the array index (01, 02, ...).
+         */
+        number?: string | null;
+        /**
+         * Lucide icon shown next to the pillar title.
+         */
+        icon?:
+          | (
+              | 'arrowUpRight'
+              | 'boxes'
+              | 'briefcase'
+              | 'brush'
+              | 'code'
+              | 'compass'
+              | 'database'
+              | 'gauge'
+              | 'globe'
+              | 'hammer'
+              | 'handshake'
+              | 'layers'
+              | 'layoutGrid'
+              | 'lightbulb'
+              | 'lineChart'
+              | 'megaphone'
+              | 'monitor'
+              | 'palette'
+              | 'penTool'
+              | 'rocket'
+              | 'search'
+              | 'server'
+              | 'settings'
+              | 'shield'
+              | 'shoppingCart'
+              | 'sparkles'
+              | 'target'
+              | 'trendingUp'
+              | 'wrench'
+              | 'zap'
+            )
+          | null;
+        title: string;
+        tagline?: string | null;
+        intro?: string | null;
+        services?:
+          | {
+              icon?:
+                | (
+                    | 'arrowUpRight'
+                    | 'boxes'
+                    | 'briefcase'
+                    | 'brush'
+                    | 'code'
+                    | 'compass'
+                    | 'database'
+                    | 'gauge'
+                    | 'globe'
+                    | 'hammer'
+                    | 'handshake'
+                    | 'layers'
+                    | 'layoutGrid'
+                    | 'lightbulb'
+                    | 'lineChart'
+                    | 'megaphone'
+                    | 'monitor'
+                    | 'palette'
+                    | 'penTool'
+                    | 'rocket'
+                    | 'search'
+                    | 'server'
+                    | 'settings'
+                    | 'shield'
+                    | 'shoppingCart'
+                    | 'sparkles'
+                    | 'target'
+                    | 'trendingUp'
+                    | 'wrench'
+                    | 'zap'
+                  )
+                | null;
+              title: string;
+              description?: string | null;
+              /**
+               * e.g. /services/website-design-development. Leave blank or set to # to disable the link.
+               */
+              href?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        cta?: {
+          label?: string | null;
+          href?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'whatWeDo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ClientWorkBlock".
+ */
+export interface ClientWorkBlock {
+  backgroundColor?: ('black' | 'charcoal' | 'cream' | 'white' | 'orange') | null;
+  eyebrow?: string | null;
+  headline?: string | null;
+  subhead?: string | null;
+  websiteTabLabel?: string | null;
+  brandingTabLabel?: string | null;
+  scrollHint?: string | null;
+  /**
+   * The category of the FIRST project in this list becomes the default active tab on the website.
+   */
+  projects?:
+    | {
+        number?: string | null;
+        category: 'website' | 'branding';
+        /**
+         * Shown inside the file card and as the default view in the popup.
+         */
+        previewImage?: (number | null) | Media;
+        /**
+         * Shown when the user clicks the mobile toggle in the popup.
+         */
+        mobilePreviewImage?: (number | null) | Media;
+        icon?:
+          | (
+              | 'arrowUpRight'
+              | 'boxes'
+              | 'briefcase'
+              | 'brush'
+              | 'code'
+              | 'compass'
+              | 'database'
+              | 'gauge'
+              | 'globe'
+              | 'hammer'
+              | 'handshake'
+              | 'layers'
+              | 'layoutGrid'
+              | 'lightbulb'
+              | 'lineChart'
+              | 'megaphone'
+              | 'monitor'
+              | 'palette'
+              | 'penTool'
+              | 'rocket'
+              | 'search'
+              | 'server'
+              | 'settings'
+              | 'shield'
+              | 'shoppingCart'
+              | 'sparkles'
+              | 'target'
+              | 'trendingUp'
+              | 'wrench'
+              | 'zap'
+            )
+          | null;
+        title: string;
+        /**
+         * Small uppercase tag above the title. Different from the Category (which controls which tab the card appears under).
+         */
+        serviceType?: string | null;
+        location?: string | null;
+        description?: string | null;
+        tags?: string | null;
+        /**
+         * Set to # or leave blank to disable the "View case study" button.
+         */
+        href?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'clientWork';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WeAreNovysideBlock".
+ */
+export interface WeAreNovysideBlock {
+  backgroundColor?: ('black' | 'charcoal' | 'cream' | 'white' | 'orange') | null;
+  eyebrow?: string | null;
+  headline?: string | null;
+  subhead?: string | null;
+  principles?:
+    | {
+        /**
+         * Shown large and faded behind the principle title.
+         */
+        number?: string | null;
+        /**
+         * Lucide icon shown next to the principle title.
+         */
+        icon?:
+          | (
+              | 'arrowUpRight'
+              | 'boxes'
+              | 'briefcase'
+              | 'brush'
+              | 'code'
+              | 'compass'
+              | 'database'
+              | 'gauge'
+              | 'globe'
+              | 'hammer'
+              | 'handshake'
+              | 'layers'
+              | 'layoutGrid'
+              | 'lightbulb'
+              | 'lineChart'
+              | 'megaphone'
+              | 'monitor'
+              | 'palette'
+              | 'penTool'
+              | 'rocket'
+              | 'search'
+              | 'server'
+              | 'settings'
+              | 'shield'
+              | 'shoppingCart'
+              | 'sparkles'
+              | 'target'
+              | 'trendingUp'
+              | 'wrench'
+              | 'zap'
+            )
+          | null;
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'weAreNovyside';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FAQBlock".
+ */
+export interface FAQBlock {
+  backgroundColor?: ('black' | 'charcoal' | 'cream' | 'white' | 'orange') | null;
+  eyebrow?: string | null;
+  headline?: string | null;
+  subhead?: string | null;
+  items?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeCTABlock".
+ */
+export interface HomeCTABlock {
+  backgroundColor?: ('black' | 'charcoal' | 'cream' | 'white' | 'orange') | null;
+  eyebrow?: string | null;
+  headline?: string | null;
+  subhead?: string | null;
+  email?: string | null;
+  calendlyUrl?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeCTA';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-leads".
+ */
+export interface AuditLead {
+  id: number;
+  name: string;
+  email: string;
+  whatsapp: string;
+  site: string;
+  speedScore?: number | null;
+  searchScore?: number | null;
+  trustScore?: number | null;
+  status?: ('new' | 'contacted' | 'won' | 'lost') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -985,6 +1302,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'audit-leads';
+        value: number | AuditLead;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null)
@@ -1082,6 +1403,11 @@ export interface PagesSelect<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         archive?: T | ArchiveBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
+        whatWeDo?: T | WhatWeDoBlockSelect<T>;
+        clientWork?: T | ClientWorkBlockSelect<T>;
+        weAreNovyside?: T | WeAreNovysideBlockSelect<T>;
+        faq?: T | FAQBlockSelect<T>;
+        homeCTA?: T | HomeCTABlockSelect<T>;
       };
   meta?:
     | T
@@ -1178,6 +1504,128 @@ export interface FormBlockSelect<T extends boolean = true> {
   form?: T;
   enableIntro?: T;
   introContent?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhatWeDoBlock_select".
+ */
+export interface WhatWeDoBlockSelect<T extends boolean = true> {
+  backgroundColor?: T;
+  eyebrow?: T;
+  headline?: T;
+  subhead?: T;
+  pillars?:
+    | T
+    | {
+        number?: T;
+        icon?: T;
+        title?: T;
+        tagline?: T;
+        intro?: T;
+        services?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              description?: T;
+              href?: T;
+              id?: T;
+            };
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ClientWorkBlock_select".
+ */
+export interface ClientWorkBlockSelect<T extends boolean = true> {
+  backgroundColor?: T;
+  eyebrow?: T;
+  headline?: T;
+  subhead?: T;
+  websiteTabLabel?: T;
+  brandingTabLabel?: T;
+  scrollHint?: T;
+  projects?:
+    | T
+    | {
+        number?: T;
+        category?: T;
+        previewImage?: T;
+        mobilePreviewImage?: T;
+        icon?: T;
+        title?: T;
+        serviceType?: T;
+        location?: T;
+        description?: T;
+        tags?: T;
+        href?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WeAreNovysideBlock_select".
+ */
+export interface WeAreNovysideBlockSelect<T extends boolean = true> {
+  backgroundColor?: T;
+  eyebrow?: T;
+  headline?: T;
+  subhead?: T;
+  principles?:
+    | T
+    | {
+        number?: T;
+        icon?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FAQBlock_select".
+ */
+export interface FAQBlockSelect<T extends boolean = true> {
+  backgroundColor?: T;
+  eyebrow?: T;
+  headline?: T;
+  subhead?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeCTABlock_select".
+ */
+export interface HomeCTABlockSelect<T extends boolean = true> {
+  backgroundColor?: T;
+  eyebrow?: T;
+  headline?: T;
+  subhead?: T;
+  email?: T;
+  calendlyUrl?: T;
   id?: T;
   blockName?: T;
 }
@@ -1350,6 +1798,22 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-leads_select".
+ */
+export interface AuditLeadsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  whatsapp?: T;
+  site?: T;
+  speedScore?: T;
+  searchScore?: T;
+  trustScore?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1634,6 +2098,162 @@ export interface Header {
   id: number;
   navItems?:
     | {
+        type?: ('link' | 'megaMenu') | null;
+        icon?:
+          | (
+              | 'home'
+              | 'briefcase'
+              | 'chart'
+              | 'folder'
+              | 'creditCard'
+              | 'building'
+              | 'code'
+              | 'settings'
+              | 'search'
+              | 'trendingUp'
+              | 'server'
+              | 'target'
+              | 'storefront'
+              | 'fileText'
+              | 'users'
+              | 'sparkles'
+              | 'rocket'
+              | 'globe'
+              | 'wrench'
+              | 'shield'
+              | 'zap'
+              | 'star'
+              | 'mail'
+              | 'phone'
+              | 'check'
+            )
+          | null;
+        label?: string | null;
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        megaMenu?: {
+          /**
+           * Number of columns for the mega menu grid (1-4)
+           */
+          columns?: number | null;
+          items?:
+            | {
+                icon?:
+                  | (
+                      | 'home'
+                      | 'briefcase'
+                      | 'chart'
+                      | 'folder'
+                      | 'creditCard'
+                      | 'building'
+                      | 'code'
+                      | 'settings'
+                      | 'search'
+                      | 'trendingUp'
+                      | 'server'
+                      | 'target'
+                      | 'storefront'
+                      | 'fileText'
+                      | 'users'
+                      | 'sparkles'
+                      | 'rocket'
+                      | 'globe'
+                      | 'wrench'
+                      | 'shield'
+                      | 'zap'
+                      | 'star'
+                      | 'mail'
+                      | 'phone'
+                      | 'check'
+                    )
+                  | null;
+                description?: string | null;
+                link: {
+                  type?: ('reference' | 'custom') | null;
+                  newTab?: boolean | null;
+                  reference?:
+                    | ({
+                        relationTo: 'pages';
+                        value: number | Page;
+                      } | null)
+                    | ({
+                        relationTo: 'posts';
+                        value: number | Post;
+                      } | null);
+                  url?: string | null;
+                  label: string;
+                };
+                id?: string | null;
+              }[]
+            | null;
+          footerLink: {
+            link: {
+              type?: ('reference' | 'custom') | null;
+              newTab?: boolean | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'posts';
+                    value: number | Post;
+                  } | null);
+              url?: string | null;
+              label: string;
+            };
+          };
+        };
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional button on the right side of the header
+   */
+  cta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  backgroundColor?: ('black' | 'charcoal' | 'white') | null;
+  logo?: (number | null) | Media;
+  ctaEyebrow?: string | null;
+  ctaHeadline: string;
+  ctaBody?: string | null;
+  ctaButtonText?: string | null;
+  /**
+   * Use an internal path or a full external booking URL.
+   */
+  ctaButtonUrl?: string | null;
+  ctaDisclaimer?: string | null;
+  trustStatement?: string | null;
+  tagline?: string | null;
+  ctaEmail?: string | null;
+  phone?: string | null;
+  showPhone?: boolean | null;
+  navItems?:
+    | {
         link: {
           type?: ('reference' | 'custom') | null;
           newTab?: boolean | null;
@@ -1652,32 +2272,11 @@ export interface Header {
         id?: string | null;
       }[]
     | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer".
- */
-export interface Footer {
-  id: number;
-  navItems?:
+  showSocials?: boolean | null;
+  socials?:
     | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: number | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: number | Post;
-              } | null);
-          url?: string | null;
-          label: string;
-        };
+        platform: 'linkedin' | 'twitter' | 'instagram' | 'facebook';
+        url: string;
         id?: string | null;
       }[]
     | null;
@@ -1692,6 +2291,9 @@ export interface HeaderSelect<T extends boolean = true> {
   navItems?:
     | T
     | {
+        type?: T;
+        icon?: T;
+        label?: T;
         link?:
           | T
           | {
@@ -1701,7 +2303,47 @@ export interface HeaderSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        megaMenu?:
+          | T
+          | {
+              columns?: T;
+              items?:
+                | T
+                | {
+                    icon?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          newTab?: T;
+                          reference?: T;
+                          url?: T;
+                          label?: T;
+                        };
+                    id?: T;
+                  };
+              footerLink?:
+                | T
+                | {
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          newTab?: T;
+                          reference?: T;
+                          url?: T;
+                          label?: T;
+                        };
+                  };
+            };
         id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1712,6 +2354,19 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
+  backgroundColor?: T;
+  logo?: T;
+  ctaEyebrow?: T;
+  ctaHeadline?: T;
+  ctaBody?: T;
+  ctaButtonText?: T;
+  ctaButtonUrl?: T;
+  ctaDisclaimer?: T;
+  trustStatement?: T;
+  tagline?: T;
+  ctaEmail?: T;
+  phone?: T;
+  showPhone?: T;
   navItems?:
     | T
     | {
@@ -1724,6 +2379,14 @@ export interface FooterSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        id?: T;
+      };
+  showSocials?: T;
+  socials?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
         id?: T;
       };
   updatedAt?: T;
