@@ -13,6 +13,7 @@ import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { AuditLeads } from './collections/AuditLeads'
+import { Services } from './collections/Services'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
@@ -69,7 +70,7 @@ export default buildConfig({
     apiKey: process.env.RESEND_API_KEY || '',
   }),
 
-  collections: [Pages, Posts, Media, Categories, Users, AuditLeads],
+  collections: [Pages, Posts, Media, Categories, Users, AuditLeads, Services],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins,
