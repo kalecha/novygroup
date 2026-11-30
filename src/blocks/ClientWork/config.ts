@@ -131,12 +131,12 @@ export const ClientWork: Block = {
           label: 'Tags (comma separated, max 2 shown + "+N more")',
         },
         {
-          name: 'href',
-          type: 'text',
-          label: 'Case Study URL (e.g. /case-studies/bold-church)',
+          name: 'caseStudy',
+          type: 'relationship',
+          relationTo: 'case-studies',
+          label: 'Linked Case Study',
           admin: {
-            placeholder: '#',
-            description: 'Set to # or leave blank to disable the "View case study" button.',
+            description: 'Select the case study this card links to.',
           },
         },
       ],

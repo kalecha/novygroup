@@ -9,6 +9,7 @@ import { resendAdapter } from '@payloadcms/email-resend'
 
 import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
+import { CaseStudies } from './collections/CaseStudies'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
@@ -69,7 +70,7 @@ export default buildConfig({
     apiKey: process.env.RESEND_API_KEY || '',
   }),
 
-  collections: [Pages, Posts, Media, Categories, Users, AuditLeads],
+  collections: [Pages, Posts, Media, Categories, Users, AuditLeads, CaseStudies],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins,

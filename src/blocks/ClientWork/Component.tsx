@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { getSectionTheme, BackgroundColor } from '@/utilities/sectionTheme'
-import { getIcon } from '@/utilities/icons'
+import { renderIcon } from '@/utilities/icons'
 
 import type { Media as MediaDoc } from '@/payload-types'
 
@@ -30,7 +30,8 @@ export type ProjectItem = {
   location?: string | null
   description?: string | null
   tags?: string | null
-  href?: string | null
+  href?: string | null // Keep for backwards compatibility
+  caseStudy?: { slug: string } | string | null // New relationship field
 }
 
 export type ClientWorkBlockProps = {
@@ -50,6 +51,19 @@ function resolveImageUrl(img: ProjectItem['previewImage']): string | null {
   const url = (img as MediaDoc).url
   if (!url) return null
   return url
+}
+
+// ENGINEERING LOGIC: Safely resolve the URL.
+// Priority 1: The new Case Study relationship.
+// Priority 2: The legacy manual href.
+function resolveProjectUrl(project: ProjectItem): string | null {
+  if (project.caseStudy && typeof project.caseStudy === 'object' && project.caseStudy.slug) {
+    return `/case-studies/${project.caseStudy.slug}`
+  }
+  if (project.href && project.href.trim() !== '' && project.href !== '#') {
+    return project.href
+  }
+  return null
 }
 
 export const ClientWorkBlock: React.FC<ClientWorkBlockProps> = ({
@@ -79,16 +93,12 @@ export const ClientWorkBlock: React.FC<ClientWorkBlockProps> = ({
   }, [activeProjects])
 
   const defaultTab = activeProjects[0]?.category ?? availableCategories[0] ?? 'website'
-  const [activeTab, setActiveTab] = useState<ProjectCategory>(defaultTab)
+  const [selectedTab, setSelectedTab] = useState<ProjectCategory | null>(null)
+  const activeTab =
+    selectedTab && availableCategories.includes(selectedTab) ? selectedTab : defaultTab
 
   // State for the popup device view (desktop/mobile)
   const [deviceView, setDeviceView] = useState<'desktop' | 'mobile'>('desktop')
-
-  useEffect(() => {
-    if (availableCategories.length > 0 && !availableCategories.includes(activeTab)) {
-      setActiveTab(defaultTab)
-    }
-  }, [availableCategories, activeTab, defaultTab])
 
   const filteredProjects = useMemo(
     () => activeProjects.filter((p) => p.category === activeTab),
@@ -164,9 +174,8 @@ export const ClientWorkBlock: React.FC<ClientWorkBlockProps> = ({
   const activeImageUrl =
     deviceView === 'mobile' && openMobileImageUrl ? openMobileImageUrl : openDesktopImageUrl
 
-  const openRawHref = openProject?.href?.trim()
-  const openHasLink = Boolean(openRawHref) && openRawHref !== '#' ? (openRawHref as string) : null
-  const OpenIcon = openProject ? getIcon(openProject.icon) : null
+  // Safely resolve the active case study URL for the popup button
+  const openHasLink = openProject ? resolveProjectUrl(openProject) : null
 
   const tabLabel = (cat: ProjectCategory) => {
     if (cat === 'website') return websiteTabLabel || 'Website / Web Apps'
@@ -243,7 +252,7 @@ export const ClientWorkBlock: React.FC<ClientWorkBlockProps> = ({
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setActiveTab(cat)}
+                  onClick={() => setSelectedTab(cat)}
                   className={`relative px-4 py-2 text-sm font-semibold rounded-lg border transition-colors ${
                     isActive
                       ? 'border-[#E85400] text-[#E85400]'
@@ -270,7 +279,6 @@ export const ClientWorkBlock: React.FC<ClientWorkBlockProps> = ({
           >
             {filteredProjects.map((project, idx) => {
               const numberLabel = project.number?.trim() || `0${idx + 1}`
-              const ProjectIcon = getIcon(project.icon)
               const imgUrl = resolveImageUrl(project.previewImage)
               const allTags = project.tags
                 ? project.tags
@@ -306,8 +314,11 @@ export const ClientWorkBlock: React.FC<ClientWorkBlockProps> = ({
                         src={imgUrl}
                         alt={project.title}
                         loading="lazy"
-                        // object-top ensures the hero section of the screenshot is shown
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                          project.category === 'branding'
+                            ? 'object-contain p-4 bg-[#111]'
+                            : 'object-cover object-top'
+                        }`}
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-xs opacity-40">
@@ -315,9 +326,12 @@ export const ClientWorkBlock: React.FC<ClientWorkBlockProps> = ({
                       </div>
                     )}
                     <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.05)_0px,rgba(255,255,255,0.05)_1px,transparent_1px,transparent_3px)]" />
-                    {ProjectIcon && (
+                    {project.icon && (
                       <div className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-md bg-black/60 backdrop-blur-sm border border-white/10">
-                        <ProjectIcon className="h-4 w-4 text-[#E85400]" strokeWidth={1.75} />
+                        {renderIcon(project.icon, {
+                          className: 'h-4 w-4 text-[#E85400]',
+                          strokeWidth: 1.75,
+                        })}
                       </div>
                     )}
                   </div>
@@ -415,7 +429,7 @@ export const ClientWorkBlock: React.FC<ClientWorkBlockProps> = ({
                 className={`sticky top-0 z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 md:px-6 py-3 border-b ${theme.cardBorder} ${theme.cardBg} text-[11px] font-mono uppercase tracking-widest ${theme.accentColor}`}
               >
                 <span className="flex items-center gap-2">
-                  {OpenIcon && <OpenIcon className="h-3.5 w-3.5" />}
+                  {renderIcon(openProject.icon, { className: 'h-3.5 w-3.5' })}
                   CASE FILE {openProject.number?.trim() || `0${(openIndex ?? 0) + 1}`} /{' '}
                   {String(filteredProjects.length).padStart(2, '0')}
                 </span>
