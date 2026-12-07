@@ -74,6 +74,8 @@ export interface Config {
     users: User;
     'audit-leads': AuditLead;
     services: Service;
+    'case-studies': CaseStudy;
+    'contact-submissions': ContactSubmission;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -98,6 +100,8 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     'audit-leads': AuditLeadsSelect<false> | AuditLeadsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -205,18 +209,20 @@ export interface Page {
       | null;
     media?: (number | null) | Media;
   };
-  layout: (
-    | CallToActionBlock
-    | ContentBlock
-    | MediaBlock
-    | ArchiveBlock
-    | FormBlock
-    | WhatWeDoBlock
-    | ClientWorkBlock
-    | WeAreNovysideBlock
-    | FAQBlock
-    | HomeCTABlock
-  )[];
+  layout?:
+    | (
+        | CallToActionBlock
+        | ContentBlock
+        | MediaBlock
+        | ArchiveBlock
+        | FormBlock
+        | WhatWeDoBlock
+        | ClientWorkBlock
+        | WeAreNovysideBlock
+        | FAQBlock
+        | HomeCTABlock
+      )[]
+    | null;
   meta?: {
     title?: string | null;
     /**
@@ -970,15 +976,101 @@ export interface ClientWorkBlock {
         description?: string | null;
         tags?: string | null;
         /**
-         * Set to # or leave blank to disable the "View case study" button.
+         * Select the case study this card links to.
          */
-        href?: string | null;
+        caseStudy?: (number | null) | CaseStudy;
         id?: string | null;
       }[]
     | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'clientWork';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: number;
+  title: string;
+  client: string;
+  /**
+   * Changes the layout and data fields of the page.
+   */
+  projectType: 'website' | 'branding';
+  heroImage: number | Media;
+  mobileHeroImage?: (number | null) | Media;
+  liveLink?: string | null;
+  timeline?: string | null;
+  industry?: string | null;
+  releaseDate?: string | null;
+  /**
+   * Upload the mockups (packaging, logos, signage). They will auto-tile into a grid.
+   */
+  brandingGallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  scope?: string | null;
+  deliverables?: string | null;
+  overview: string;
+  challengePoints?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  solutionPoints?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  highlightBox?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    content?: string | null;
+  };
+  process?:
+    | {
+        title: string;
+        steps?:
+          | {
+              step: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  results?:
+    | {
+        result: string;
+        id?: string | null;
+      }[]
+    | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1160,6 +1252,21 @@ export interface Service {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-submissions".
+ */
+export interface ContactSubmission {
+  id: number;
+  name: string;
+  email: string;
+  services: string;
+  budget: string;
+  message: string;
+  status?: ('new' | 'contacted' | 'won' | 'lost') | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1378,6 +1485,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'services';
         value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'case-studies';
+        value: number | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'contact-submissions';
+        value: number | ContactSubmission;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1643,7 +1758,7 @@ export interface ClientWorkBlockSelect<T extends boolean = true> {
         location?: T;
         description?: T;
         tags?: T;
-        href?: T;
+        caseStudy?: T;
         id?: T;
       };
   id?: T;
@@ -1934,6 +2049,97 @@ export interface ServicesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  title?: T;
+  client?: T;
+  projectType?: T;
+  heroImage?: T;
+  mobileHeroImage?: T;
+  liveLink?: T;
+  timeline?: T;
+  industry?: T;
+  releaseDate?: T;
+  brandingGallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  scope?: T;
+  deliverables?: T;
+  overview?: T;
+  challengePoints?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  solutionPoints?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  highlightBox?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        content?: T;
+      };
+  process?:
+    | T
+    | {
+        title?: T;
+        steps?:
+          | T
+          | {
+              step?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  results?:
+    | T
+    | {
+        result?: T;
+        id?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-submissions_select".
+ */
+export interface ContactSubmissionsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  services?: T;
+  budget?: T;
+  message?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

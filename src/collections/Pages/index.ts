@@ -89,7 +89,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 FAQ,
                 HomeCTA,
               ],
-              required: true,
+              required: false,
               admin: {
                 initCollapsed: true,
               },
